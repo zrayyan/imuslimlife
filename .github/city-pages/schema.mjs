@@ -83,10 +83,11 @@ export const itemList = (name, items) => ({
 });
 
 /** A listed place (Mosque, Restaurant, Place...). No ratings, ever. */
-export const listedPlace = ({ type, url, name, lang, address, lat, lon, telephone, website, mapUrl, hours, checkedAt }) => ({
+export const listedPlace = ({ type, url, name, lang, address, lat, lon, telephone, website, mapUrl, hours, checkedAt, images }) => ({
   '@type': type, '@id': url, url, name, inLanguage: lang,
   address: { '@type': 'PostalAddress', ...address }, geo: geo(lat, lon),
   ...(telephone ? { telephone } : {}), ...(website ? { sameAs: [website] } : {}), ...(mapUrl ? { hasMap: mapUrl } : {}),
+  ...(images?.length ? { image: images } : {}),
   ...(hours ? { openingHours: hours } : {}), ...(isoDay(checkedAt) ? { dateModified: isoDay(checkedAt) } : {}),
 });
 
