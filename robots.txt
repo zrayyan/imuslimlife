@@ -4,6 +4,8 @@ Disallow: /api/quran/
 Disallow: /quran/go/
 Disallow: /*/quran/go/
 Disallow: /admin/
+Disallow: /masjid-request/
+Disallow: /*/masjid-request/
 
 User-agent: Bingbot
 Allow: /
@@ -11,6 +13,8 @@ Disallow: /api/quran/
 Disallow: /quran/go/
 Disallow: /*/quran/go/
 Disallow: /admin/
+Disallow: /masjid-request/
+Disallow: /*/masjid-request/
 
 User-agent: GPTBot
 Allow: /
@@ -18,6 +22,8 @@ Disallow: /api/quran/
 Disallow: /quran/go/
 Disallow: /*/quran/go/
 Disallow: /admin/
+Disallow: /masjid-request/
+Disallow: /*/masjid-request/
 
 User-agent: OAI-SearchBot
 Allow: /
@@ -25,6 +31,8 @@ Disallow: /api/quran/
 Disallow: /quran/go/
 Disallow: /*/quran/go/
 Disallow: /admin/
+Disallow: /masjid-request/
+Disallow: /*/masjid-request/
 
 User-agent: ChatGPT-User
 Allow: /
@@ -32,6 +40,8 @@ Disallow: /api/quran/
 Disallow: /quran/go/
 Disallow: /*/quran/go/
 Disallow: /admin/
+Disallow: /masjid-request/
+Disallow: /*/masjid-request/
 
 User-agent: ClaudeBot
 Allow: /
@@ -39,6 +49,8 @@ Disallow: /api/quran/
 Disallow: /quran/go/
 Disallow: /*/quran/go/
 Disallow: /admin/
+Disallow: /masjid-request/
+Disallow: /*/masjid-request/
 
 User-agent: Claude-SearchBot
 Allow: /
@@ -46,6 +58,8 @@ Disallow: /api/quran/
 Disallow: /quran/go/
 Disallow: /*/quran/go/
 Disallow: /admin/
+Disallow: /masjid-request/
+Disallow: /*/masjid-request/
 
 User-agent: Claude-User
 Allow: /
@@ -53,6 +67,8 @@ Disallow: /api/quran/
 Disallow: /quran/go/
 Disallow: /*/quran/go/
 Disallow: /admin/
+Disallow: /masjid-request/
+Disallow: /*/masjid-request/
 
 User-agent: PerplexityBot
 Allow: /
@@ -60,6 +76,8 @@ Disallow: /api/quran/
 Disallow: /quran/go/
 Disallow: /*/quran/go/
 Disallow: /admin/
+Disallow: /masjid-request/
+Disallow: /*/masjid-request/
 
 User-agent: Perplexity-User
 Allow: /
@@ -67,6 +85,8 @@ Disallow: /api/quran/
 Disallow: /quran/go/
 Disallow: /*/quran/go/
 Disallow: /admin/
+Disallow: /masjid-request/
+Disallow: /*/masjid-request/
 
 User-agent: Google-Extended
 Allow: /
@@ -74,6 +94,8 @@ Disallow: /api/quran/
 Disallow: /quran/go/
 Disallow: /*/quran/go/
 Disallow: /admin/
+Disallow: /masjid-request/
+Disallow: /*/masjid-request/
 
 User-agent: Applebot-Extended
 Allow: /
@@ -81,6 +103,8 @@ Disallow: /api/quran/
 Disallow: /quran/go/
 Disallow: /*/quran/go/
 Disallow: /admin/
+Disallow: /masjid-request/
+Disallow: /*/masjid-request/
 
 User-agent: *
 Allow: /
@@ -88,6 +112,8 @@ Disallow: /api/quran/
 Disallow: /quran/go/
 Disallow: /*/quran/go/
 Disallow: /admin/
+Disallow: /masjid-request/
+Disallow: /*/masjid-request/
 
 Sitemap: https://imuslimlife.com/sitemap.xml
 Sitemap: https://imuslimlife.com/sitemap-cities.xml
