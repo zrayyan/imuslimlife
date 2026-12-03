@@ -110,4 +110,12 @@
     <loc>https://imuslimlife.com/faq-support/</loc>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://imuslimlife.com/contact/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://imuslimlife.com/volunteer/</loc>
+    <priority>0.6</priority>
+  </url>
 </urlset>
