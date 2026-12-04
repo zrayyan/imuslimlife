@@ -56,6 +56,12 @@
 </section>
 
 <section class="card">
+  <h2>Alexa says “Muslim Companion is not supported on this device”</h2>
+  <p>Check the routine's action. Under <b>Alexa will</b> it must read <b>“Open Muslim Companion skill”</b>, with the word <b>skill</b> at the end. Amazon changed how Alexa+ opens skills, and Alexa+ no longer opens a skill from its name alone, so a routine that says only “Open Muslim Companion” fails at prayer time.</p>
+  <p>To fix it, open the routine, tap the action, add <b>skill</b> at the end, then tap Save. Then tap <b>Test routine now</b> on the dashboard's Status page.</p>
+</section>
+
+<section class="card">
   <h2>3. Re-link and rebuild the trigger</h2>
   <p>If the sensor is missing or the test still fails:</p>
   <ol>
@@ -80,7 +86,7 @@
   <h2>Still stuck?</h2>
   <p>Say <span class="say">“Alexa, open Muslim Companion skill”</span> once on your Echo, then check the Status page: it shows when your Echo last checked in and when your next Athan is due. The Alexa app's <b>Activity</b> tab shows whether your routine ran.</p>
 </section>
-<section class="card"><h2>Questions</h2><details><summary>Why can't I test the routine by voice?</summary><p>The Muslim Companion Azan sensor is a virtual contact sensor. Saying "Alexa, open Muslim Companion Azan" only asks what you want to do. Test routine now on the Status page sends the same signal your routine waits for.</p></details><details><summary>The Athan worked before and stopped. Why?</summary><p>The most common reason is that the skill was disabled and enabled again, which creates a new sensor while your routines keep the old one. Rebuild each routine's trigger (step 3).</p></details></section>
+<section class="card"><h2>Questions</h2><details><summary>Alexa says &quot;Muslim Companion is not supported on this device&quot;. What do I do?</summary><p>Open your Athan routine in the Alexa app and check the action reads "Open Muslim Companion skill", with "skill" at the end. Amazon's Alexa+ no longer opens a skill from its name alone, so a routine that says only "Open Muslim Companion" fails. Add the word "skill", save, and test from the Status page.</p></details><details><summary>Why can't I test the routine by voice?</summary><p>The Muslim Companion Azan sensor is a virtual contact sensor. Saying "Alexa, open Muslim Companion Azan" only asks what you want to do. Test routine now on the Status page sends the same signal your routine waits for.</p></details><details><summary>The Athan worked before and stopped. Why?</summary><p>The most common reason is that the skill was disabled and enabled again, which creates a new sensor while your routines keep the old one. Rebuild each routine's trigger (step 3).</p></details></section>
 <section class="card start">
   <h2>Get the Athan on your Echo today</h2>
   <p>Enable the skill, then choose your settings on the dashboard. It takes about five minutes.</p>
