@@ -7,6 +7,7 @@
 // moon-sighting note; Mawlid and 15 Sha'ban included, worded neutrally. In every page
 // language since 2026-11-02 (words in calendar-i18n.mjs).
 import { CAL } from './calendar-i18n.mjs';
+import { eventExtras } from '../../src/utils/eventLd.mjs';
 
 export const HIJRI_MONTHS = ['Muharram', 'Safar', 'Rabi al-Awwal', 'Rabi al-Thani', 'Jumada al-Awwal', 'Jumada al-Thani', 'Rajab', 'Shaban', 'Ramadan', 'Shawwal', 'Dhu al-Qadah', 'Dhu al-Hijjah'];
 
@@ -135,7 +136,7 @@ export function buildCalendar({ LANGS, langs, layout, esc, breadcrumb, faqLd, in
         canonical: eventUrl(o, L),
         alternates: alts((l) => eventUrl(o, l)),
         jsonLd: [breadcrumb([['iMuslim Life', '/'], [T.crumb, hubUrl(L)], [y, yearUrl(y, L)], [n, eventUrl(o, L)]]), faqLd(faq),
-          { '@type': 'Event', name: `${n} ${y}`, inLanguage: L, startDate: o.date, endDate: o.end || o.date, eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', eventStatus: 'https://schema.org/EventScheduled', location: { '@type': 'Place', name: 'Worldwide', address: 'Worldwide' }, description: T.about[o.ev.slug] }],
+          { '@type': 'Event', ...eventExtras(`https://imuslimlife.com${eventUrl(o, L)}`), name: `${n} ${y}`, inLanguage: L, startDate: o.date, endDate: o.end || o.date, eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', eventStatus: 'https://schema.org/EventScheduled', location: { '@type': 'Place', name: 'Worldwide', address: 'Worldwide' }, description: T.about[o.ev.slug] }],
         body: `
 <main class="wrap">
   <p class="crumbs"><a href="${hubUrl(L)}">${T.crumb}</a> › <a href="${yearUrl(y, L)}">${y}</a> › ${esc(n)}</p>

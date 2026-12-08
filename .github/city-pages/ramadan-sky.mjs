@@ -8,6 +8,7 @@ import { hm } from './month-facts.mjs';
 import { skyDoc, stage } from './hubs-sky.mjs';
 import { RAMADAN_TEXT, REVIEWED } from './ramadan-sky-i18n.mjs';
 import { SKY_TEXT } from './city-sky-i18n.mjs';
+import { eventExtras } from '../../src/utils/eventLd.mjs';
 // Same values as places-pages/store-urls.mjs; kept here because publish-site.sh copies only city-pages modules.
 const APP_STORE_ID = '6743494825';
 const APP_URL = `https://apps.apple.com/app/id${APP_STORE_ID}`;
@@ -162,7 +163,7 @@ ${near ? `<section class="ct-sec"><h2>${esc(R.nearby)}</h2><ul class="ct-months"
   const script = `<script>(function(){var t=document.querySelector('table[data-tz]');if(t){var p={};new Intl.DateTimeFormat('en-CA',{timeZone:t.getAttribute('data-tz'),year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});var r=t.querySelector('tr[data-date="'+p.year+'-'+p.month+'-'+p.day+'"]');if(r){r.classList.add('is-today');var g=r.querySelector('.ct-tag');if(g&&!g.textContent)g.textContent=${JSON.stringify(R.todayTag)}}}
 var b=document.getElementById('rf-share');if(b&&(navigator.share||navigator.clipboard)){b.hidden=false;b.addEventListener('click',function(){var d=b.dataset;if(navigator.share){navigator.share({title:document.title,text:d.text,url:d.url}).catch(function(){})}else{navigator.clipboard.writeText(d.text+' '+d.url).then(function(){b.textContent=d.done})}})}
 try{var m=new URLSearchParams(location.search).get('masjid');if(m){var e=document.getElementById('rf-masjid');e.textContent=m.slice(0,80);e.hidden=false}}catch(x){}})();</script>`;
-  const event = { '@type': 'Event', name: R.event(year, n), startDate: a.date, endDate: z.date, eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', location: { '@type': 'Place', name: n, address: { '@type': 'PostalAddress', addressLocality: n, addressCountry: cc === 'uk' ? 'GB' : cc.toUpperCase() } }, description: R.eventDesc(n, f.hijriYear) };
+  const event = { '@type': 'Event', ...eventExtras(`https://imuslimlife.com${canonical}`), name: R.event(year, n), startDate: a.date, endDate: z.date, eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', location: { '@type': 'Place', name: n, address: { '@type': 'PostalAddress', addressLocality: n, addressCountry: cc === 'uk' ? 'GB' : cc.toUpperCase() } }, description: R.eventDesc(n, f.hijriYear) };
   const jsonLd = [h.breadcrumb([['iMuslim Life', '/'], [T.root, h.rootUrl(L)], [h.kname(cc, L), h.countryUrl(cc, L)], [n, h.cityUrl(city, L)], [R.crumb(year), canonical]]), h.faqLd(faq), event];
   // Only reviewed languages are indexed and listed in hreflang (RAMADAN_TEXT, REVIEWED).
   const langs = h.langsOf(cc).filter((l) => REVIEWED.has(l));
