@@ -43,7 +43,13 @@ jobs:
             git config user.name "imuslimlife-bot"
             git config user.email "github-actions[bot]@users.noreply.github.com"
             git commit -m "City prayer-time pages: $(date -u +%Y-%m-%d)"
-            git push
+            # main often moves while the build runs (a publish, a site edit): rebase onto it before
+            # pushing, a few times. A rebase conflict stops here; the next night builds again.
+            for try in 1 2 3; do
+              git pull --rebase origin main && git push && break
+              if [ "$try" = 3 ]; then exit 1; fi
+              sleep 10
+            done
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
       # A push with the job's own token does not start other workflows, so start the deploy.
