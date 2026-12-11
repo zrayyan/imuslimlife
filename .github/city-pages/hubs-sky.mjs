@@ -262,9 +262,12 @@ export function monthSkyPage(h, { city, month, now, L, faq, intro, ram, ramYear,
 ${h.ctaSky(city, L)}
 <section class="ct-faq" aria-labelledby="faq-h"><h2 id="faq-h">${T.city.questions}</h2>${faq.map(([qq, a], i) => `<details${i === 0 ? ' open' : ''}><summary>${esc(qq)}</summary><p>${esc(a)}</p></details>`).join('')}</section>`;
   const today = `<script>(function(){var t=document.querySelector('table[data-tz]');if(!t)return;var p={};new Intl.DateTimeFormat('en-CA',{timeZone:t.getAttribute('data-tz'),year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});var r=t.querySelector('tr[data-date="'+p.year+'-'+p.month+'-'+p.day+'"]');if(r){r.classList.add('is-today');var g=r.querySelector('.ct-tag');if(g&&!g.textContent)g.textContent=${JSON.stringify(S.todayTag)}}})();</script>`;
+  // The month's times as data (pt-data). build.mjs reads it back from the English page as its cache
+  // (existingMonth): without it every night refetched all 6,000 months (lost with K04b, 2026-11-25).
+  const data = `<script type="application/json" id="pt-data">${JSON.stringify({ tz: city.tz, y: month.y, m: month.m, days: month.days }).replace(/</g, '\\u003c')}</script>\n`;
   const jsonLd = [h.breadcrumb([['iMuslim Life', '/'], [T.root, h.rootUrl(L)], [h.kname(cc, L), h.countryUrl(cc, L)], [n, h.cityUrl(city, L)], [label, canonical]]), h.faqLd(faq)];
   return skyDoc(h, {
     L, title: T.month.title(h.named(city, L), label, ram.length > 0), description: T.month.description(n, label, ram.length ? ramYear : null), canonical,
-    alternates: h.langsOf(cc).map((l) => [l, h.monthUrl(city, month.m, l)]), image: h.ogImage(city), jsonLd, stage: st, main: body, scripts: today,
+    alternates: h.langsOf(cc).map((l) => [l, h.monthUrl(city, month.m, l)]), image: h.ogImage(city), jsonLd, stage: st, main: body, scripts: data + today,
   });
 }
