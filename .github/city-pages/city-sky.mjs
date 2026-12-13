@@ -7,6 +7,7 @@
 import { LANGS } from './i18n.mjs';
 import { METHODS } from './methods.mjs';
 import { SKY_TEXT } from './city-sky-i18n.mjs';
+import { INFO_TEXT } from './info-i18n.mjs';
 import { indexable } from './indexing.mjs';
 import { cityPlace, graphJson } from './schema.mjs';
 import { header, footer, ltr, esc } from '../sky/chrome.mjs';
@@ -190,9 +191,9 @@ if(form){if(!D.v){form.elements.m.value=m;form.elements.x.value=x}qa('button[nam
 var n=now(),i=-1;for(var k=0;k<D.days.length;k++)if(D.days[k].date===n.date)i=k;
 qa('tr.is-today').forEach(function(r){r.classList.remove('is-today')});var row=q('tr[data-date="'+n.date+'"]');if(row){row.classList.add('is-today');var tg=q('.ct-tag',row);if(tg&&!tg.textContent)tg.textContent=I.todayTag}
 /* (i) on each prayer: how its time is calculated, for the method shown */
-var W={Fajr:'Fajr begins at true dawn, when the first light spreads across the horizon.',Sunrise:'The end of Fajr time. Pray Fajr before this.',Dhuhr:'Dhuhr begins just after the sun passes its highest point.',Asr:'Asr begins when a shadow grows to the length of its object.',AsrH:'Asr begins when a shadow grows to twice the length of its object (Hanafi).',Maghrib:'Maghrib begins once the sun has fully set.',Isha:'Isha begins when the evening twilight has faded and the sky is dark.'};
-qa('.ct-why').forEach(function(b){b.onclick=function(){var pop=q('#pt-why');if(!pop)return;var p=b.dataset.why,mm=D.v?D.v.m:m,aa=D.v?D.v.a:a,o=form&&form.elements.m&&form.elements.m.selectedOptions[0],rm=i>=0&&/^\\d+ Ramadan /.test(D.days[i].hijri||''),bs=window.PTCalc&&PTCalc.basis?PTCalc.basis({method:mm,school:aa,tz:D.tz,name:o?o.text.replace(/ \\(default\\)$/,''):'',ramadan:rm}):{},tv=q('.ct-tile[data-p="'+p+'"] bdi');
-q('#pt-why-h',pop).textContent=b.dataset.n+(tv&&tv.textContent?' · '+tv.textContent:'');q('.ct-pop-p',pop).textContent=p==='Asr'&&aa?W.AsrH:W[p];q('.ct-pop-r',pop).textContent=bs[p]||'';q('.ct-pop-s',pop).textContent=bs.source?'Source: '+bs.source:''}});
+var W=D.w||{s:{},src:'{s}'},PC=window.PTCalc;
+qa('.ct-why').forEach(function(b){b.onclick=function(){var pop=q('#pt-why');if(!pop)return;var p=b.dataset.why,mm=D.v?D.v.m:m,aa=D.v?D.v.a:a,o=form&&form.elements.m&&form.elements.m.selectedOptions[0],rm=i>=0&&/^\\d+ Ramadan /.test(D.days[i].hijri||''),nm=o?o.text.replace(' ('+W.def+')',''):'',ba={method:mm,school:aa,tz:D.tz,name:nm,ramadan:rm},bs=PC&&PC.basisText?PC.basisText(PC.basisParts(ba),W,nm):PC&&PC.basis&&root.lang==='en'?PC.basis(ba):{},tv=q('.ct-tile[data-p="'+p+'"] bdi');
+q('#pt-why-h',pop).textContent=b.dataset.n+(tv&&tv.textContent?' · '+tv.textContent:'');q('.ct-pop-p',pop).textContent=p==='Asr'&&aa?W.s.AsrH:W.s[p];q('.ct-pop-r',pop).textContent=bs[p]||'';q('.ct-pop-s',pop).textContent=bs.source?W.src.replace('{s}',bs.source):''}});
 if(i<0)return;var d=D.days[i],fri=new Date(n.date+'T12:00:00Z').getUTCDay()===5;
 q('#pt-date').textContent=new Date(n.date+'T12:00:00Z').toLocaleDateString(I.locale,{weekday:'long',month:'long',day:'numeric',year:'numeric',timeZone:'UTC'});
 var hj=q('#pt-hij');if(hj&&d.hijri)hj.textContent=hij(d.hijri);
@@ -220,6 +221,7 @@ tick();setInterval(tick,30000)})();`;
 export function citySkyPage(h, { city, cur, nxt, now, L, months, variant = null, masjids = null, today, faq, defaults }) {
   const T = LANGS[L];
   const S = SKY_TEXT[L] || SKY_TEXT.en;
+  const W = INFO_TEXT[L] || null; // (i) words; a language without them shows no (i)
   const cc = city.country;
   const n = h.cname(city, L);
   const q = h.qibla(city.lat, city.lon);
@@ -245,8 +247,8 @@ export function citySkyPage(h, { city, cur, nxt, now, L, months, variant = null,
 
   const tile = (p) => {
     const note = p === 'Sunrise' ? S.ends : p === 'Asr' ? (school ? S.han : S.std) : p === 'Dhuhr' ? (fri ? S.jumuahToday : S.midday) : '';
-    // (i): how this time is calculated (2026-12-12; English pages first, text from the engine's basis()).
-    const why = L === 'en' ? `<button type="button" class="ct-why" popovertarget="pt-why" data-why="${p}" data-n="${T.prayers[p]}" aria-label="How the ${T.prayers[p]} time is calculated"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></button>` : '';
+    // (i): how this time is calculated (2026-12-12; every page language since task 196, words in info-i18n.mjs).
+    const why = W ? `<button type="button" class="ct-why" popovertarget="pt-why" data-why="${p}" data-n="${esc(T.prayers[p])}" aria-label="${esc(W.aria.replace('{p}', T.prayers[p]))}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></button>` : '';
     return `<li class="ct-tile" data-p="${p}"><span class="ct-th"><span>${T.prayers[p]}</span><span class="ct-thr"><i style="background:${DOT[p]}" aria-hidden="true"></i>${why}</span></span><span class="ct-tv">${day ? bd(timeOf(day.t[p])) : '—'}</span><span class="ct-note" data-s="${esc(p === 'Dhuhr' ? S.midday : note)}">${esc(note)}</span></li>`;
   };
 
@@ -310,7 +312,7 @@ ${today ? `<p class="ct-answer">${esc(today.sentence)}</p>` : ''}</div>${nextCar
 <section aria-labelledby="today-h"><h2 id="today-h" class="sk-sr">${S.today}</h2>
 <div class="ct-ribbon"><div class="ct-bar" role="img" aria-label="${esc(S.ribbon)}">${ribbon}</div><span class="ct-now" hidden aria-hidden="true"><b>${S.now} ${bd('')}</b><i></i></span><div class="ct-hours" aria-hidden="true">${hours}</div></div>
 <ol class="ct-tiles" aria-label="${esc(T.city.timetable(n, curLabel))}" style="margin-block-start:18px">${PRAYERS.map(tile).join('')}</ol>
-${L === 'en' ? '<div id="pt-why" popover class="ct-pop" role="dialog" aria-labelledby="pt-why-h"><h3 id="pt-why-h"></h3><button type="button" class="ct-pop-x" popovertarget="pt-why" popovertargetaction="hide" aria-label="Close">×</button><p class="ct-pop-p"></p><p class="ct-pop-r"></p><p class="ct-pop-s"></p></div>' : ''}
+${W ? `<div id="pt-why" popover class="ct-pop" role="dialog" aria-labelledby="pt-why-h"><h3 id="pt-why-h"></h3><button type="button" class="ct-pop-x" popovertarget="pt-why" popovertargetaction="hide" aria-label="${esc(W.close)}">×</button><p class="ct-pop-p"></p><p class="ct-pop-r"></p><p class="ct-pop-s"></p></div>` : ''}
 ${control}</section>
 <div class="ct-cols">
 <section class="ct-month" aria-labelledby="month-h"><div class="ct-mh"><h2 id="month-h">${esc(T.city.timetable(n, curLabel))}</h2><span class="ct-links"><a href="${h.monthUrl(city, cur.m, L)}">${S.print}</a></span></div>${table}</section>
@@ -319,7 +321,7 @@ ${events}${monthLinks}${about}${cta}
 <section class="ct-faq" aria-labelledby="faq-h"><h2 id="faq-h">${T.city.questions}</h2>${faq.map(([qq, a], i) => `<details${i === 0 ? ' open' : ''}><summary>${esc(qq)}</summary><p>${esc(a)}</p></details>`).join('')}</section>
 </main>`;
 
-  const data = { tz: city.tz, days: [...cur.days, ...nxt.days], i: { ...h.clientWords(L), t: { next: S.next, passed: S.passed, later: S.later, jumuah: S.jumuahToday, nextPrayer: S.nextPrayer, todayTag: S.todayTag } }, c: h.calcData(city), ...(variant ? { v: { m: method, a: school } } : {}) };
+  const data = { tz: city.tz, days: [...cur.days, ...nxt.days], i: { ...h.clientWords(L), t: { next: S.next, passed: S.passed, later: S.later, jumuah: S.jumuahToday, nextPrayer: S.nextPrayer, todayTag: S.todayTag } }, c: h.calcData(city), ...(W ? { w: { ...W, def: T.pick.def } } : {}), ...(variant ? { v: { m: method, a: school } } : {}) };
   const canonical = h.cityUrl(city, L);
   const alternates = h.langsOf(cc).map((l) => [l, h.cityUrl(city, l)]);
   const title = T.city.title(h.named(city, L));
