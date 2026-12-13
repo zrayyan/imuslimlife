@@ -229,6 +229,15 @@ p{margin:0}
 .ct-tile.is-past{opacity:.8}
 .ct-th{display:flex;justify-content:space-between;align-items:center;font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
 .ct-th i{inline-size:10px;block-size:10px;border-radius:50%}
+.ct-thr{display:inline-flex;align-items:center;gap:2px}
+.ct-why{inline-size:44px;block-size:44px;margin:-14px -14px -14px 0;display:inline-grid;place-items:center;border:0;border-radius:50%;background:none;color:inherit;opacity:.65;cursor:pointer}
+.ct-why:hover,.ct-why:focus-visible{opacity:1;outline:2px solid var(--gold);outline-offset:-8px}
+.ct-pop{inline-size:min(380px,calc(100vw - 32px));padding:18px 20px 20px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);box-shadow:0 18px 40px -12px rgba(0,0,0,.35)}
+.ct-pop::backdrop{background:rgba(5,10,22,.25)}
+.ct-pop h3{margin:0 40px 6px 0;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.ct-pop p{margin:8px 0 0;font-size:15px;line-height:1.5}
+.ct-pop .ct-pop-s{font-size:13px;opacity:.75}
+.ct-pop-x{position:absolute;inset-block-start:6px;inset-inline-end:6px;inline-size:44px;block-size:44px;border:0;background:none;color:inherit;font-size:22px;cursor:pointer}
 .ct-tv{font-family:var(--serif);font-size:36px;line-height:1.1;white-space:nowrap}
 .ct-note{font-size:13px;opacity:.92;min-block-size:1.5em}
 .ct-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;font-size:15px}

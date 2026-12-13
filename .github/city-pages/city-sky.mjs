@@ -52,6 +52,15 @@ const CSS = `
 .ct-tile.is-past{opacity:.8}
 .ct-th{display:flex;justify-content:space-between;align-items:center;font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
 .ct-th i{inline-size:10px;block-size:10px;border-radius:50%}
+.ct-thr{display:inline-flex;align-items:center;gap:2px}
+.ct-why{inline-size:44px;block-size:44px;margin:-14px -14px -14px 0;display:inline-grid;place-items:center;border:0;border-radius:50%;background:none;color:inherit;opacity:.65;cursor:pointer}
+.ct-why:hover,.ct-why:focus-visible{opacity:1;outline:2px solid var(--gold);outline-offset:-8px}
+.ct-pop{inline-size:min(380px,calc(100vw - 32px));padding:18px 20px 20px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);box-shadow:0 18px 40px -12px rgba(0,0,0,.35)}
+.ct-pop::backdrop{background:rgba(5,10,22,.25)}
+.ct-pop h3{margin:0 40px 6px 0;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.ct-pop p{margin:8px 0 0;font-size:15px;line-height:1.5}
+.ct-pop .ct-pop-s{font-size:13px;opacity:.75}
+.ct-pop-x{position:absolute;inset-block-start:6px;inset-inline-end:6px;inline-size:44px;block-size:44px;border:0;background:none;color:inherit;font-size:22px;cursor:pointer}
 .ct-tv{font-family:var(--serif);font-size:36px;line-height:1.1;white-space:nowrap}
 .ct-note{font-size:13px;opacity:.92;min-block-size:1.5em}
 .ct-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;font-size:15px}
@@ -180,6 +189,10 @@ qa('b[data-d][data-p]').forEach(function(b){var e=PTCalc.compute([{date:b.datase
 if(form){if(!D.v){form.elements.m.value=m;form.elements.x.value=x}qa('button[name=a]',form).forEach(function(b){b.setAttribute('aria-pressed',String(+b.value===(D.v?D.v.a:a)))});form.elements.a0.value=D.v?D.v.a:a}
 var n=now(),i=-1;for(var k=0;k<D.days.length;k++)if(D.days[k].date===n.date)i=k;
 qa('tr.is-today').forEach(function(r){r.classList.remove('is-today')});var row=q('tr[data-date="'+n.date+'"]');if(row){row.classList.add('is-today');var tg=q('.ct-tag',row);if(tg&&!tg.textContent)tg.textContent=I.todayTag}
+/* (i) on each prayer: how its time is calculated, for the method shown */
+var W={Fajr:'Fajr begins at true dawn, when the first light spreads across the horizon.',Sunrise:'The end of Fajr time. Pray Fajr before this.',Dhuhr:'Dhuhr begins just after the sun passes its highest point.',Asr:'Asr begins when a shadow grows to the length of its object.',AsrH:'Asr begins when a shadow grows to twice the length of its object (Hanafi).',Maghrib:'Maghrib begins once the sun has fully set.',Isha:'Isha begins when the evening twilight has faded and the sky is dark.'};
+qa('.ct-why').forEach(function(b){b.onclick=function(){var pop=q('#pt-why');if(!pop)return;var p=b.dataset.why,mm=D.v?D.v.m:m,aa=D.v?D.v.a:a,o=form&&form.elements.m&&form.elements.m.selectedOptions[0],rm=i>=0&&/^\\d+ Ramadan /.test(D.days[i].hijri||''),bs=window.PTCalc&&PTCalc.basis?PTCalc.basis({method:mm,school:aa,tz:D.tz,name:o?o.text.replace(/ \\(default\\)$/,''):'',ramadan:rm}):{},tv=q('.ct-tile[data-p="'+p+'"] bdi');
+q('#pt-why-h',pop).textContent=b.dataset.n+(tv&&tv.textContent?' · '+tv.textContent:'');q('.ct-pop-p',pop).textContent=p==='Asr'&&aa?W.AsrH:W[p];q('.ct-pop-r',pop).textContent=bs[p]||'';q('.ct-pop-s',pop).textContent=bs.source?'Source: '+bs.source:''}});
 if(i<0)return;var d=D.days[i],fri=new Date(n.date+'T12:00:00Z').getUTCDay()===5;
 q('#pt-date').textContent=new Date(n.date+'T12:00:00Z').toLocaleDateString(I.locale,{weekday:'long',month:'long',day:'numeric',year:'numeric',timeZone:'UTC'});
 var hj=q('#pt-hij');if(hj&&d.hijri)hj.textContent=hij(d.hijri);
@@ -232,7 +245,9 @@ export function citySkyPage(h, { city, cur, nxt, now, L, months, variant = null,
 
   const tile = (p) => {
     const note = p === 'Sunrise' ? S.ends : p === 'Asr' ? (school ? S.han : S.std) : p === 'Dhuhr' ? (fri ? S.jumuahToday : S.midday) : '';
-    return `<li class="ct-tile" data-p="${p}"><span class="ct-th"><span>${T.prayers[p]}</span><i style="background:${DOT[p]}" aria-hidden="true"></i></span><span class="ct-tv">${day ? bd(timeOf(day.t[p])) : '—'}</span><span class="ct-note" data-s="${esc(p === 'Dhuhr' ? S.midday : note)}">${esc(note)}</span></li>`;
+    // (i): how this time is calculated (2026-12-12; English pages first, text from the engine's basis()).
+    const why = L === 'en' ? `<button type="button" class="ct-why" popovertarget="pt-why" data-why="${p}" data-n="${T.prayers[p]}" aria-label="How the ${T.prayers[p]} time is calculated"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></button>` : '';
+    return `<li class="ct-tile" data-p="${p}"><span class="ct-th"><span>${T.prayers[p]}</span><span class="ct-thr"><i style="background:${DOT[p]}" aria-hidden="true"></i>${why}</span></span><span class="ct-tv">${day ? bd(timeOf(day.t[p])) : '—'}</span><span class="ct-note" data-s="${esc(p === 'Dhuhr' ? S.midday : note)}">${esc(note)}</span></li>`;
   };
 
   const opt = (v, label, sel, d) => `<option value="${v}"${sel ? ' selected' : ''}>${esc(label)}${d ? ` (${T.pick.def})` : ''}</option>`;
@@ -295,6 +310,7 @@ ${today ? `<p class="ct-answer">${esc(today.sentence)}</p>` : ''}</div>${nextCar
 <section aria-labelledby="today-h"><h2 id="today-h" class="sk-sr">${S.today}</h2>
 <div class="ct-ribbon"><div class="ct-bar" role="img" aria-label="${esc(S.ribbon)}">${ribbon}</div><span class="ct-now" hidden aria-hidden="true"><b>${S.now} ${bd('')}</b><i></i></span><div class="ct-hours" aria-hidden="true">${hours}</div></div>
 <ol class="ct-tiles" aria-label="${esc(T.city.timetable(n, curLabel))}" style="margin-block-start:18px">${PRAYERS.map(tile).join('')}</ol>
+${L === 'en' ? '<div id="pt-why" popover class="ct-pop" role="dialog" aria-labelledby="pt-why-h"><h3 id="pt-why-h"></h3><button type="button" class="ct-pop-x" popovertarget="pt-why" popovertargetaction="hide" aria-label="Close">×</button><p class="ct-pop-p"></p><p class="ct-pop-r"></p><p class="ct-pop-s"></p></div>' : ''}
 ${control}</section>
 <div class="ct-cols">
 <section class="ct-month" aria-labelledby="month-h"><div class="ct-mh"><h2 id="month-h">${esc(T.city.timetable(n, curLabel))}</h2><span class="ct-links"><a href="${h.monthUrl(city, cur.m, L)}">${S.print}</a></span></div>${table}</section>

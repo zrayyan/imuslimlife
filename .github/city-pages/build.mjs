@@ -75,8 +75,7 @@ async function fetchMonth(city, y, m) {
       await pace();
       budget--;
       const res = await fetch(url, { signal: AbortSignal.timeout(20000) });
-      // cf-mitigated is set when Cloudflare (e.g. Bot Fight Mode) answered instead of the API.
-      if (!res.ok) throw new Error(`HTTP ${res.status}${res.headers.get('cf-mitigated') ? ` (Cloudflare: ${res.headers.get('cf-mitigated')})` : ''}`);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const json = await res.json();
       return parseMonth(json, y, m);
     } catch (err) {
@@ -111,14 +110,7 @@ const data = new Map();
 const failed = [];
 let fetched = 0;
 let outOfBudget = 0;
-// Stop early when the API refuses city after city (since 2026-11-27 every request got HTTP 403 and
-// each run spent ~4.5 h on 1,500 failed requests): MAX_FAILED_IN_A_ROW cities failing in a row ends
-// the fetching; the cities not reached keep their previous pages and the run fails.
-const MAX_FAILED_IN_A_ROW = Number(process.env.CITY_PAGES_MAX_FAILED_IN_A_ROW || 10);
-let failedInARow = 0;
-let halted = false;
 for (const city of order) {
-  if (failedInARow >= MAX_FAILED_IN_A_ROW) { halted = true; break; }
   const now = todayIn(city.tz);
   const months = [];
   try {
@@ -132,10 +124,9 @@ for (const city of order) {
       }
     }
     data.set(city, { now, months });
-    failedInARow = 0;
   } catch (err) {
     if (err.budget) outOfBudget++;
-    else { failed.push(err.message); failedInARow++; }
+    else failed.push(err.message);
   }
   if (fetched && fetched % 300 === 0) console.log(`city-pages: ${fetched} months fetched, ${data.size} cities ready`);
 }
@@ -234,8 +225,4 @@ console.log(`city-pages: ${data.size}/${cities.length} cities built (${fetched} 
 if (failed.length) {
   console.error(`city-pages: kept the previous pages for ${failed.length} cities:\n  ${failed.join('\n  ')}`);
   process.exitCode = failed.length > 50 ? 1 : 0;
-}
-if (halted) {
-  console.error(`city-pages: stopped fetching after ${MAX_FAILED_IN_A_ROW} cities failed in a row (is ${API} refusing this runner?); the other cities kept their previous pages`);
-  process.exitCode = 1;
 }
