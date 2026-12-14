@@ -107,6 +107,26 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://imuslimlife.com/alexa-athan/deutsch/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://imuslimlife.com/alexa-athan/francais/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://imuslimlife.com/alexa-athan/espanol/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://imuslimlife.com/alexa-athan/nederlands/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://imuslimlife.com/faq-support/</loc>
     <priority>0.6</priority>
   </url>
