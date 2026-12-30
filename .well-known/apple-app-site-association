@@ -4,7 +4,9 @@
       {
         "appIDs": ["B4CB85UVD7.com.rayyan.salatemustaqeem"],
         "components": [
-          { "/": "/invite", "comment": "Community invite links" }
+          { "/": "/invite", "comment": "Family circle invites" },
+          { "/": "/open", "comment": "The app itself" },
+          { "/": "/open/*", "comment": "Anything shared from the app" }
         ]
       }
     ]
