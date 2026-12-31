@@ -61,6 +61,10 @@ summary { cursor: pointer; font-weight: 600; }
 details p { margin-top: 8px; color: var(--pg-soft); }
 .start { text-align: center; background: var(--pg-band); }
 .start .ctas { justify-content: center; margin-top: 16px; }
+.phone { display: flex; align-items: flex-start; gap: 20px; }
+.phone img { flex: none; border-radius: 16px; }
+.phone .ctas { margin-top: 16px; align-items: center; }
+.phone-more { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; }
 .more ul { list-style: none; padding: 0 !important; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px 20px; }
 .more li + li { margin-top: 0; }
 .more a { font-weight: 600; text-decoration: none; display: block; }
@@ -72,6 +76,7 @@ details p { margin-top: 8px; color: var(--pg-soft); }
   .hero-inner { padding: 22px; border-radius: 18px; }
   .card { padding: 20px; }
   .btn-amber, .btn-glass, .btn-blue { width: 100%; justify-content: center; }
+  .phone { flex-direction: column; }
 }
 
 /* screenshots and the commands list */

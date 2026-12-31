@@ -8,6 +8,8 @@ import { LANGS } from './i18n.mjs';
 import { METHODS } from './methods.mjs';
 import { SKY_TEXT } from './city-sky-i18n.mjs';
 import { INFO_TEXT } from './info-i18n.mjs';
+import { RAMADAN_TEXT } from './ramadan-sky-i18n.mjs';
+import { ramadanFast } from './ramadan-city.mjs';
 import { indexable } from './indexing.mjs';
 import { cityPlace, graphJson } from './schema.mjs';
 import { header, footer, ltr, esc } from '../sky/chrome.mjs';
@@ -120,6 +122,15 @@ const CSS = `
 .ct-qd{font-family:var(--serif);font-size:34px}
 .ct-qb p,.ct-qb small{font-size:14px;color:var(--soft)}
 .ct-qb h2 a{color:inherit;text-decoration:none}
+.ct-ram{position:relative;overflow:hidden;background:linear-gradient(155deg,#16283F,#0B1626);color:#F6F2E9;box-shadow:none;gap:14px}
+.ct-ram svg{position:absolute;inset-block-start:20px;inset-inline-end:20px}
+.ct-ram .ct-re{font-size:12px;font-weight:600;letter-spacing:.1em;color:#D9B46A;padding-inline-end:56px}
+.ct-ram h2{font-family:var(--serif);font-size:24px;line-height:1.3;font-weight:400;letter-spacing:0;text-transform:none;color:#F6F2E9;padding-inline-end:40px}
+.ct-ram dl{margin:0;display:flex;flex-wrap:wrap;gap:12px 28px}
+.ct-ram dl div:first-child{flex-basis:100%}
+.ct-ram dt{font-size:13px;color:#A9B7C8}
+.ct-ram dd{margin:0;font-size:18px;font-weight:500}
+.ct-ram a{display:inline-flex;align-items:center;min-block-size:48px;color:#D9B46A;font-weight:600;font-size:15px}
 .ct-chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .ct-chips a{display:inline-flex;align-items:center;min-block-size:48px;padding-inline:14px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);text-decoration:none}
 .ct-sec{display:flex;flex-direction:column;gap:14px}
@@ -290,6 +301,18 @@ export function citySkyPage(h, { city, cur, nxt, now, L, months, variant = null,
   const qiblaCard = `<section class="ct-card ct-qb" aria-labelledby="qb-h"><svg width="96" height="96" viewBox="0 0 104 104" role="img" aria-label="${esc(T.city.qiblaH(n))}: ${deg}°"><circle cx="52" cy="52" r="48" fill="none" stroke="var(--line)" stroke-width="1.5"/><text x="52" y="16" text-anchor="middle" font-size="10" fill="var(--soft)">N</text><g transform="rotate(${q.toFixed(1)} 52 52)"><path d="M52 14L58 52L52 60L46 52Z" fill="var(--gold)"/><path d="M52 60L58 52L52 90L46 52Z" fill="var(--line)"/></g><circle cx="52" cy="52" r="3" fill="var(--ink)"/></svg><div><h2 id="qb-h"><a href="${L === 'en' ? '' : `/${L}`}/qibla/${cc}/${city.slug}/">${esc(T.city.qiblaH(n))}</a></h2><span class="ct-qd">${bd(`${deg}°`)}</span><small>${esc(S.fromNorth(h.compass(q, L)))}</small></div></section>`;
   const near = `<section class="ct-card" aria-labelledby="near-h"><h2 id="near-h">${esc(T.city.nearby(n))}</h2><ul class="ct-chips">${h.nearbyCities(city, L).map((c) => `<li><a href="${h.cityUrl(c, L)}">${esc(h.named(c, L))}</a></li>`).join('')}</ul></section>`;
 
+  // The coming Ramadan: the way from here to the city's whole timetable. Day one is the city's own, from the
+  // year already on this page; a method variant holds two months, so it links without times.
+  const rm = h.ramadan;
+  let ram = '';
+  if (rm) {
+    const R = RAMADAN_TEXT[L];
+    const f = months && ramadanFast(months.filter(Boolean));
+    const d1 = f?.complete && f.hijriYear === rm.hijriYear ? f.days[0] : null;
+    const facts = d1 ? `<dl><div><dt>${esc(R.first)}</dt><dd>${esc(h.dateIn(d1.date, L, { weekday: 'long', day: 'numeric', month: 'long' }))}</dd></div><div><dt>${esc(R.suhoorK)}</dt><dd>${bd(timeOf(d1.suhoor))}</dd></div><div><dt>${esc(R.iftarK)}</dt><dd>${bd(timeOf(d1.iftar))}</dd></div></dl>` : '';
+    ram = `<section class="ct-card ct-ram" aria-labelledby="ram-h"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path d="M24 4a14 14 0 1 0 8 20A12 12 0 0 1 24 4z" fill="#D9B46A"/></svg><p class="ct-re">${esc(R.sub(rm.hijriYear))}</p><h2 id="ram-h">${esc(R.h1(rm.year, n))}</h2>${facts}<a href="${h.ramadanCityUrl(city, L)}">${esc(R.whole(n))}</a></section>`;
+  }
+
   const cta = h.ctaSky(city, L);
   const about = `<section class="ct-sec"><h2>${T.city.aboutH}</h2><p>${T.city.about(esc(h.methodName(method, L)), esc(T.asr[school ? 1 : 0]), esc(city.tz.replace(/_/g, ' ')))}</p></section>`;
   const events = h.eventsSky(city, months, L);
@@ -316,7 +339,7 @@ ${W ? `<div id="pt-why" popover class="ct-pop" role="dialog" aria-labelledby="pt
 ${control}</section>
 <div class="ct-cols">
 <section class="ct-month" aria-labelledby="month-h"><div class="ct-mh"><h2 id="month-h">${esc(T.city.timetable(n, curLabel))}</h2><span class="ct-links"><a href="${h.monthUrl(city, cur.m, L)}">${S.print}</a></span></div>${table}</section>
-<aside class="ct-side">${jam}${qiblaCard}${near}</aside></div>
+<aside class="ct-side">${ram}${jam}${qiblaCard}${near}</aside></div>
 ${events}${monthLinks}${about}${cta}
 <section class="ct-faq" aria-labelledby="faq-h"><h2 id="faq-h">${T.city.questions}</h2>${faq.map(([qq, a], i) => `<details${i === 0 ? ' open' : ''}><summary>${esc(qq)}</summary><p>${esc(a)}</p></details>`).join('')}</section>
 </main>`;

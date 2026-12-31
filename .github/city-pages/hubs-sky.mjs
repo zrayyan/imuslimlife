@@ -211,7 +211,10 @@ export function countrySkyPage(h, cc, L) {
   const crumbs = `<a href="${h.rootUrl(L)}">${esc(T.root)}</a> › <a href="${h.countriesUrl(L)}">${esc(T.countriesCrumb)}</a> › ${esc(k)}`;
   const st = stage(L, { crumbs, h1: esc(T.country.h1(k)), sub: `${esc(T.country.sub(h.mname(cc, L), h.aname(cc, L)))} ${esc(H.count(list.length))}.`, extra: list.length > 8 ? searchForm(L, { id: 'hb-q', placeholder: H.filter }) : '' });
   const others = h.countriesIn(L).filter(([x]) => x !== cc).slice(0, 12);
-  const main = `<section class="hb-sec" aria-labelledby="cit-h"><h2 id="cit-h">${esc(T.country.cities)}</h2><ul class="hb-chips">${list.map((c) => `<li data-f="${esc(fold(`${h.named(c, L)} ${h.cname(c, 'en')} ${h.rname(c, L)}`))}"><a href="${h.cityUrl(c, L)}"><b>${esc(h.named(c, L))}</b><span>${esc(h.rname(c, L))}</span></a></li>`).join('')}</ul><p class="hb-none" id="hb-none" hidden>${esc(H.none)}</p></section>
+  const rm = h.ramadan, R = RAMADAN_TEXT[L];
+  const ramHtml = rm ? `
+<section class="hb-sec" aria-labelledby="ram-h"><h2 id="ram-h">${esc(R.h1(rm.year, k))}</h2><ul class="hb-chips">${list.slice(0, 12).map((c) => `<li><a href="${h.ramadanCityUrl(c, L)}"><b>${esc(h.named(c, L))}</b><span>${esc(R.crumb(rm.year))}</span></a></li>`).join('')}</ul></section>` : '';
+  const main = `<section class="hb-sec" aria-labelledby="cit-h"><h2 id="cit-h">${esc(T.country.cities)}</h2><ul class="hb-chips">${list.map((c) => `<li data-f="${esc(fold(`${h.named(c, L)} ${h.cname(c, 'en')} ${h.rname(c, L)}`))}"><a href="${h.cityUrl(c, L)}"><b>${esc(h.named(c, L))}</b><span>${esc(h.rname(c, L))}</span></a></li>`).join('')}</ul><p class="hb-none" id="hb-none" hidden>${esc(H.none)}</p></section>${ramHtml}
 <section class="hb-sec" aria-labelledby="oth-h"><h2 id="oth-h">${esc(T.country.others)}</h2><ul class="hb-city-list">${others.map(([x]) => `<li><a href="${h.countryUrl(x, L)}">${esc(h.kname(x, L))}</a></li>`).join('')}</ul><p><a href="${h.countriesUrl(L)}">${esc(T.country.all(h.countriesIn(L).length, h.inLang(L).length))}</a></p></section>`;
   const jsonLd = [
     h.breadcrumb([['iMuslim Life', '/'], [T.root, h.rootUrl(L)], [k, canonical]]),

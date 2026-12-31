@@ -364,7 +364,7 @@ const footLine = (L) => {
   return `<div class="ct-foot ct"><p><a href="/">iMuslim Life</a> · ${ramadan ? `<a href="${ramadan.url}">${T.foot.ramadan(ramadan.year)}</a> · ` : ''}<a href="${hubUrl(L)}">${T.cal.all}</a> · ${footerCountries(L).map(([cc]) => `<a href="${countryUrl(cc, L)}">${esc(kname(cc, L))}</a>`).join(' · ')} · <a href="${countriesUrl(L)}">${T.foot.all}</a></p>
 <p><a href="/widget/">${T.foot.widget}</a> · <a href="/about/">${T.foot.about}</a> · <a href="/about/methodology/">${T.foot.method}</a> · ${T.foot.adfree} · ${T.foot.data} <a href="https://www.geonames.org/" rel="noopener">GeoNames</a> (CC BY 4.0)</p></div>`;
 };
-const skyHelpers = { footLine, aname, countriesIn, inLang, hubUrl, countriesUrl, ALL_LANGS, cname, named, rname, kname, mname, sep, place, clock, dateIn, hijri, monthName, cityUrl, monthUrl, countryUrl, rootUrl, qibla, compass, nearbyCities, monthLinks, langsOf, ogImage, breadcrumb, faqLd, clientWords, calcData, methodName, eventsSky, ctaSky, SITE, BEACON, get TODAY() { return TODAY; } };
+const skyHelpers = { footLine, aname, countriesIn, inLang, hubUrl, countriesUrl, ALL_LANGS, cname, named, rname, kname, mname, sep, place, clock, dateIn, hijri, monthName, cityUrl, monthUrl, countryUrl, rootUrl, qibla, compass, nearbyCities, monthLinks, langsOf, ogImage, breadcrumb, faqLd, clientWords, calcData, methodName, eventsSky, ctaSky, SITE, BEACON, get TODAY() { return TODAY; }, get ramadan() { return ramadan; } };
 
 function cityPage(city, cur, nxt, now, L, months, opts = {}) {
   const T = LANGS[L];

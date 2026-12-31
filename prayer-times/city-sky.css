@@ -296,6 +296,15 @@ p{margin:0}
 .ct-qd{font-family:var(--serif);font-size:34px}
 .ct-qb p,.ct-qb small{font-size:14px;color:var(--soft)}
 .ct-qb h2 a{color:inherit;text-decoration:none}
+.ct-ram{position:relative;overflow:hidden;background:linear-gradient(155deg,#16283F,#0B1626);color:#F6F2E9;box-shadow:none;gap:14px}
+.ct-ram svg{position:absolute;inset-block-start:20px;inset-inline-end:20px}
+.ct-ram .ct-re{font-size:12px;font-weight:600;letter-spacing:.1em;color:#D9B46A;padding-inline-end:56px}
+.ct-ram h2{font-family:var(--serif);font-size:24px;line-height:1.3;font-weight:400;letter-spacing:0;text-transform:none;color:#F6F2E9;padding-inline-end:40px}
+.ct-ram dl{margin:0;display:flex;flex-wrap:wrap;gap:12px 28px}
+.ct-ram dl div:first-child{flex-basis:100%}
+.ct-ram dt{font-size:13px;color:#A9B7C8}
+.ct-ram dd{margin:0;font-size:18px;font-weight:500}
+.ct-ram a{display:inline-flex;align-items:center;min-block-size:48px;color:#D9B46A;font-weight:600;font-size:15px}
 .ct-chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .ct-chips a{display:inline-flex;align-items:center;min-block-size:48px;padding-inline:14px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);text-decoration:none}
 .ct-sec{display:flex;flex-direction:column;gap:14px}
